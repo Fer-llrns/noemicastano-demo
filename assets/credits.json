@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "src": "assets/img/hero.jpg",
+    "title": "Jean Grey",
+    "creator": "TerryJohnston",
+    "creator_url": "https://www.flickr.com/photos/61172365@N00",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/61172365@N00/335421044",
+    "source": "flickr"
+  },
+  "about": {
+    "src": "assets/img/about.jpg",
+    "title": "Missouri Professionals May Not Need License",
+    "creator": "KOMUnews",
+    "creator_url": "https://www.flickr.com/photos/12801018@N00",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/12801018@N00/13316700913",
+    "source": "flickr"
+  },
+  "service1": {
+    "src": "assets/img/service1.jpg",
+    "title": "2010 SLRFL Make Over Magic",
+    "creator": "IshtarsKiss",
+    "creator_url": "https://www.flickr.com/photos/21529361@N05",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/21529361@N05/5155136633",
+    "source": "flickr"
+  },
+  "service2": {
+    "src": "assets/img/service2.jpg",
+    "title": "Long, curly brown hair with highlights",
+    "creator": "colourauthority.com",
+    "creator_url": "https://www.flickr.com/photos/75349763@N04",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/75349763@N04/6776474934",
+    "source": "flickr"
+  },
+  "service3": {
+    "src": "assets/img/service3.jpg",
+    "title": "Commerce Casino from Across Interstate 5, Commerce, California",
+    "creator": "Ken Lund",
+    "creator_url": "https://www.flickr.com/photos/75683070@N00",
+    "license": "by-sa",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/75683070@N00/14331115220",
+    "source": "flickr"
+  },
+  "testimonial": {
+    "src": "assets/img/testimonial.jpg",
+    "title": "AH 58-12 53p",
+    "creator": "rbd4n",
+    "creator_url": "https://www.flickr.com/photos/195065336@N02",
+    "license": "pdm",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/195065336@N02/54726341014",
+    "source": "flickr"
+  }
+}

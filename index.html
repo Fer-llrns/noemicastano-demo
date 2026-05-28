@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noemí Castaño · Salón Aqua — Especialista en bienestar capilar en Gijón, Asturias. Diagnóstico personalizado, tratamientos capilares y formaciones profesionales.">
+  <title>Noemí Castaño · Salón Aqua — Especialista en bienestar capilar en Gijón</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================================
+       RESET & ROOT
+    ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0D0B12;
+      --bg-2:        #110E19;
+      --bg-3:        #1A1426;
+      --bg-4:        #221B31;
+      --text:        #F0EAF5;
+      --text-muted:  rgba(240,234,245,.6);
+      --text-dim:    rgba(240,234,245,.32);
+      --malva:       #C5A8D0;
+      --malva-dk:    #9F7DB5;
+      --lila:        #9B7EB8;
+      --gold:        #C9A85A;
+      --gold-lt:     #DFC07A;
+      --line:        rgba(197,168,208,.13);
+      --line-gold:   rgba(201,168,90,.22);
+      --font-serif:  'Cormorant Garamond', Georgia, serif;
+      --font-sans:   'Manrope', system-ui, sans-serif;
+      --ease:        cubic-bezier(.25,.46,.45,.94);
+      --nav-h:       80px;
+    }
+
+    html { overflow-x: clip; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img   { display: block; max-width: 100%; }
+    a     { color: inherit; text-decoration: none; }
+    button{ font-family: inherit; cursor: pointer; }
+    ul    { list-style: none; }
+
+    .container    { width: min(1200px,calc(100% - 48px)); margin-inline: auto; }
+    .container-sm { width: min(860px,calc(100% - 48px));  margin-inline: auto; }
+
+    /* ========================================
+       TYPOGRAPHY
+    ======================================== */
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; line-height: 1.08; }
+    em          { font-style: italic; color: var(--malva); }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .eyebrow--center {
+      justify-content: center;
+    }
+    .eyebrow--center::before,
+    .eyebrow--center::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem,5vw,3.8rem);
+      line-height: 1.08;
+      margin-bottom: 24px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.82;
+      max-width: 52ch;
+    }
+
+    /* ========================================
+       BUTTONS
+    ======================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      font-family: var(--font-sans);
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 1px;
+      cursor: pointer;
+      transition: all .3s var(--ease);
+      white-space: nowrap;
+    }
+    .btn--gold  { background: var(--gold); color: #0D0B12; }
+    .btn--gold:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 16px 40px rgba(201,168,90,.3); }
+    .btn--ghost { background: transparent; color: var(--text); border: 1px solid rgba(240,234,245,.25); }
+    .btn--ghost:hover { border-color: var(--malva); color: var(--malva); }
+    .btn--lg    { padding: 18px 44px; font-size: .82rem; }
+
+    /* ========================================
+       REVEAL ANIMATIONS
+    ======================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+    }
+    .reveal.is-revealed        { opacity: 1; transform: translateY(0); }
+    .reveal--d1.is-revealed    { transition-delay: .1s; }
+    .reveal--d2.is-revealed    { transition-delay: .2s; }
+    .reveal--d3.is-revealed    { transition-delay: .3s; }
+    .reveal--d4.is-revealed    { transition-delay: .4s; }
+    /* Defensive: never hide split+reveal combos */
+    .reveal[data-split]        { opacity: 1; transform: none; }
+
+    /* ========================================
+       NAV
+    ======================================== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      transition: background .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    .nav.is-scrolled {
+      background: rgba(13,11,18,.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 32px;
+    }
+    .nav__logo {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      letter-spacing: .03em;
+      white-space: nowrap;
+    }
+    .nav__logo span { color: var(--malva); font-size: .95rem; }
+    .nav__links {
+      display: flex;
+      gap: 36px;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav__links a {
+      font-size: .78rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color .2s;
+      position: relative;
+    }
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--malva);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s var(--ease);
+    }
+    .nav__links a:hover { color: var(--text); }
+    .nav__links a:hover::after { transform: scaleX(1); }
+
+    .nav__burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px; height: 36px;
+      background: none; border: none;
+      padding: 4px;
+    }
+    .nav__burger span {
+      display: block;
+      width: 100%; height: 1px;
+      background: var(--text);
+      transition: transform .3s var(--ease), opacity .3s;
+    }
+    .nav__burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav__burger.open span:nth-child(2) { opacity: 0; }
+    .nav__burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .nav__mobile {
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      background: var(--bg-2);
+      border-top: 1px solid var(--line);
+      padding: 36px 24px;
+      transform: translateY(-110%);
+      opacity: 0;
+      transition: transform .4s var(--ease), opacity .4s;
+      z-index: 99;
+    }
+    .nav__mobile.open { transform: translateY(0); opacity: 1; }
+    .nav__mobile-links { display: flex; flex-direction: column; gap: 20px; margin-bottom: 28px; }
+    .nav__mobile-links a { font-family: var(--font-serif); font-size: 1.7rem; }
+
+    /* ========================================
+       HERO
+    ======================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: clamp(60px,10vw,110px);
+      overflow: hidden;
+    }
+    .hero__bg { position: absolute; inset: 0; }
+    .hero__img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      will-change: transform;
+    }
+    .hero__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(13,11,18,.65) 0%,
+        rgba(13,11,18,.15) 35%,
+        rgba(13,11,18,.5)  65%,
+        rgba(13,11,18,.97) 100%
+      );
+    }
+    .hero__mesh {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 50% at 78% 28%, rgba(155,126,184,.5) 0%, transparent 62%),
+        radial-gradient(ellipse 40% 55% at 18% 72%, rgba(197,168,208,.22) 0%, transparent 58%);
+      mix-blend-mode: soft-light;
+    }
+    .hero__grain {
+      position: absolute; inset: 0;
+      opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+    .hero__kicker {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero__kicker::before {
+      content: '';
+      display: block;
+      width: 44px; height: 1px;
+      background: var(--gold);
+    }
+    .hero__title {
+      font-size: clamp(3.2rem,9vw,7rem);
+      font-weight: 300;
+      line-height: .98;
+      letter-spacing: -.015em;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+    .hero__title em { color: var(--malva); }
+    .hero__sub {
+      font-size: clamp(.95rem,1.5vw,1.1rem);
+      color: rgba(240,234,245,.72);
+      line-height: 1.75;
+      max-width: 46ch;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+    .hero__ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 40px; right: clamp(24px,5%,72px);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero__scroll-label {
+      font-size: .65rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      writing-mode: vertical-rl;
+    }
+    .hero__scroll-bar {
+      width: 1px; height: 64px;
+      background: linear-gradient(180deg, var(--malva-dk) 0%, transparent 100%);
+      animation: scrollBar 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollBar {
+      0%   { transform: scaleY(0); transform-origin: top;    opacity: 0; }
+      45%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+      55%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ========================================
+       STATS
+    ======================================== */
+    .stats {
+      background: var(--bg-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(40px,6vw,64px) 0;
+    }
+    .stats__grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 16px;
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: none; }
+    .stat__num {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem,3.5vw,2.8rem);
+      font-weight: 300;
+      color: var(--malva);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat__label {
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ========================================
+       ABOUT
+    ======================================== */
+    .about { padding: clamp(80px,12vw,140px) 0; }
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px,7vw,90px);
+      align-items: center;
+    }
+    .about__img-wrap { position: relative; }
+    .about__img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+      position: relative;
+      z-index: 1;
+    }
+    .about__frame {
+      position: absolute;
+      top: 20px; left: 20px;
+      right: -20px; bottom: -20px;
+      border: 1px solid var(--line-gold);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .about__badge {
+      position: absolute;
+      bottom: -16px; right: -16px;
+      z-index: 2;
+      background: var(--bg-3);
+      border: 1px solid var(--line-gold);
+      padding: 20px 24px;
+      text-align: center;
+      min-width: 130px;
+    }
+    .about__badge-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .about__badge-label {
+      display: block;
+      font-size: .62rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+    .about__body {
+      font-size: .97rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+    .about__body strong { color: var(--text); font-weight: 500; }
+    .about__quote {
+      border-left: 2px solid var(--malva);
+      padding-left: 20px;
+      margin: 28px 0;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--malva);
+      line-height: 1.55;
+    }
+    .about__pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .pill {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ========================================
+       SERVICES
+    ======================================== */
+    .services {
+      padding: clamp(80px,12vw,140px) 0;
+      background: var(--bg-2);
+    }
+    .services__header { text-align: center; margin-bottom: clamp(48px,8vw,80px); }
+    .services__header .section-sub { margin-inline: auto; }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2px;
+    }
+    .svc {
+      background: var(--bg-3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .4s var(--ease);
+    }
+    .svc:hover { transform: translateY(-4px); }
+    .svc__img-wrap { overflow: hidden; aspect-ratio: 4/3; }
+    .svc--featured .svc__img-wrap { aspect-ratio: 16/9; }
+    .svc--featured { grid-column: span 2; }
+    .svc__img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .7s var(--ease);
+    }
+    .svc:hover .svc__img { transform: scale(1.06); }
+
+    .svc__body {
+      padding: 28px 28px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .svc__num {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .svc__title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .svc__desc {
+      font-size: .86rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      flex: 1;
+    }
+    .svc__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--malva);
+      margin-top: 20px;
+      transition: gap .3s var(--ease);
+    }
+    .svc__link:hover { gap: 14px; }
+    .svc--dark {
+      background: linear-gradient(145deg, var(--bg-3) 0%, #1D1530 100%);
+      border: 1px solid var(--line);
+    }
+    .svc--dark .svc__body { padding: 36px; }
+    .svc__icon { font-size: 1.8rem; margin-bottom: 16px; display: block; }
+
+    /* Arrow icon */
+    .arrow-icon { flex-shrink: 0; }
+
+    /* ========================================
+       WHY
+    ======================================== */
+    .why { padding: clamp(80px,12vw,140px) 0; }
+    .why__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(48px,8vw,100px);
+      align-items: start;
+    }
+    .why__left .section-sub { margin-bottom: 44px; }
+    .why__pillars { display: flex; flex-direction: column; }
+    .pillar {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 24px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .pillar:first-child { border-top: 1px solid var(--line); }
+    .pillar__num {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: rgba(197,168,208,.18);
+      line-height: 1;
+      padding-top: 2px;
+    }
+    .pillar__title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .pillar__desc {
+      font-size: .86rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ========================================
+       TESTIMONIALS
+    ======================================== */
+    .testimonials {
+      padding: clamp(80px,12vw,140px) 0;
+      background: var(--bg-2);
+    }
+    .testimonials__header { text-align: center; margin-bottom: clamp(48px,8vw,72px); }
+    .testi__grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+    .testi {
+      background: var(--bg-3);
+      border: 1px solid var(--line);
+      padding: 36px 28px 32px;
+    }
+    .testi__stars { color: var(--gold); font-size: .8rem; letter-spacing: 2px; margin-bottom: 12px; display: block; }
+    .testi__mark {
+      font-family: var(--font-serif);
+      font-size: 4.5rem;
+      color: var(--malva);
+      opacity: .22;
+      line-height: .5;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .testi__text {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.68;
+      margin-bottom: 28px;
+    }
+    .testi__author { display: flex; align-items: center; gap: 14px; }
+    .testi__avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--bg-4);
+      border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--malva);
+      flex-shrink: 0;
+    }
+    .testi__name  { font-size: .9rem; font-weight: 500; color: var(--text); display: block; margin-bottom: 2px; }
+    .testi__svc   { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+
+    /* ========================================
+       CONTACT
+    ======================================== */
+    .contact { padding: clamp(80px,12vw,140px) 0; }
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(48px,8vw,100px);
+      align-items: center;
+    }
+    .contact__left .section-sub { margin-bottom: 40px; }
+    .contact__items { display: flex; flex-direction: column; }
+    .citem {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      transition: all .3s var(--ease);
+    }
+    .citem:first-child { border-top: 1px solid var(--line); }
+    .citem:hover .citem__icon { background: var(--malva); color: var(--bg); border-color: var(--malva); }
+    .citem:hover .citem__title { color: var(--malva); }
+    .citem__icon {
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line);
+      color: var(--malva);
+      transition: all .3s var(--ease);
+      flex-shrink: 0;
+    }
+    .citem__title { font-size: .88rem; font-weight: 500; color: var(--text); display: block; margin-bottom: 2px; transition: color .3s; }
+    .citem__sub   { font-size: .76rem; color: var(--text-muted); }
+
+    .cta-box {
+      background: var(--bg-3);
+      border: 1px solid var(--line-gold);
+      padding: clamp(40px,6vw,60px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -40%; left: -20%;
+      width: 140%; height: 140%;
+      background: radial-gradient(ellipse at center, rgba(201,168,90,.09) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-box__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem,3.5vw,2.6rem);
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .cta-box__sub {
+      font-size: .9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    .footer {
+      background: #080610;
+      border-top: 1px solid var(--line);
+      padding: clamp(48px,8vw,80px) 0 clamp(24px,4vw,40px);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+    .footer__brand  { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 10px; }
+    .footer__tag    { font-size: .82rem; color: var(--text-muted); line-height: 1.7; max-width: 30ch; margin-bottom: 20px; }
+    .footer__ig     { font-size: .78rem; color: var(--malva); letter-spacing: .1em; }
+    .footer__col-h  { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    .footer__links  { display: flex; flex-direction: column; gap: 10px; }
+    .footer__links a{ font-size: .84rem; color: var(--text-muted); transition: color .2s; }
+    .footer__links a:hover { color: var(--malva); }
+    .footer__bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer__copy   { font-size: .73rem; color: var(--text-dim); }
+    .footer__cred   { font-size: .68rem; color: var(--text-dim); }
+    .footer__cred a { color: var(--text-muted); transition: color .2s; }
+    .footer__cred a:hover { color: var(--malva); }
+
+    /* ========================================
+       WHATSAPP
+    ======================================== */
+    .wa {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 90;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,.4);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+    .wa:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 8px 32px rgba(37,211,102,.5); }
+    .wa::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: rgba(37,211,102,.4);
+      animation: waPulse 2.5s ease-out infinite;
+    }
+    @keyframes waPulse {
+      0%   { transform: scale(1); opacity: .8; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .wa svg { width: 28px; height: 28px; fill: white; position: relative; z-index: 1; }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 1024px) {
+      .services__grid { grid-template-columns: repeat(2,1fr); }
+      .svc--featured  { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 68px; }
+      .nav__links, .nav > .container > .btn { display: none; }
+      .nav__burger  { display: flex; }
+      .stats__grid  { grid-template-columns: repeat(2,1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(3) { border-right: 1px solid var(--line); border-top: 1px solid var(--line); }
+      .stat:nth-child(4) { border-top: 1px solid var(--line); border-right: none; }
+      .about__grid, .why__grid, .contact__grid { grid-template-columns: 1fr; }
+      .about__frame, .about__badge { display: none; }
+      .services__grid  { grid-template-columns: 1fr; }
+      .svc--featured   { grid-column: span 1; }
+      .testi__grid     { grid-template-columns: 1fr; }
+      .footer__grid    { grid-template-columns: 1fr; gap: 32px; }
+      .footer__bottom  { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__ctas { flex-direction: column; }
+      .btn--lg    { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==============================
+     NAV
+============================== -->
+<nav class="nav" id="nav" aria-label="Navegación principal">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="#inicio">Noemí Castaño <span>· Salón Aqua</span></a>
+    <ul class="nav__links">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#por-que">Experiencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://salonaqua.setmore.com" class="btn btn--gold" target="_blank" rel="noopener">Reservar cita</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav__mobile" id="mobileMenu" aria-hidden="true">
+  <ul class="nav__mobile-links" id="mobileLinks">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#por-que">Experiencia</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://salonaqua.setmore.com" class="btn btn--gold" target="_blank" rel="noopener">Reservar cita</a>
+</div>
+
+<!-- ==============================
+     HERO
+============================== -->
+<section class="hero" id="inicio">
+  <div class="hero__bg">
+    <img src="assets/img/hero.jpg" alt="Salón de peluquería premium iluminado con luz cálida" class="hero__img" id="heroImg" loading="eager">
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <div class="hero__mesh"    aria-hidden="true"></div>
+    <div class="hero__grain"   aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__content container">
+    <p class="hero__kicker">Especialista en bienestar capilar · Gijón, Asturias</p>
+    <h1 class="hero__title">
+      Tu cabello<br>
+      merece ser<br>
+      <em>escuchado.</em>
+    </h1>
+    <p class="hero__sub">
+      Cada visita empieza con un diagnóstico real. Sin protocolos genéricos,
+      sin improvisaciones. Más de veinte años construyendo confianza, cabello a cabello.
+    </p>
+    <div class="hero__ctas">
+      <a href="https://salonaqua.setmore.com" class="btn btn--gold btn--lg" target="_blank" rel="noopener">
+        Reserva tu cita
+      </a>
+      <a href="#servicios" class="btn btn--ghost btn--lg">Ver servicios</a>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="hero__scroll-label">Descubrir</span>
+    <div class="hero__scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ==============================
+     STATS
+============================== -->
+<section class="stats" aria-label="Trayectoria profesional">
+  <div class="container">
+    <div class="stats__grid">
+      <div class="stat reveal"><span class="stat__num">+20</span><span class="stat__label">años de experiencia</span></div>
+      <div class="stat reveal reveal--d1"><span class="stat__num">2001</span><span class="stat__label">inicio de la trayectoria</span></div>
+      <div class="stat reveal reveal--d2"><span class="stat__num">100%</span><span class="stat__label">diagnóstico previo</span></div>
+      <div class="stat reveal reveal--d3"><span class="stat__num">2020</span><span class="stat__label">formadora del sector</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     ABOUT
+============================== -->
+<section class="about" id="sobre-mi">
+  <div class="container">
+    <div class="about__grid">
+
+      <div class="about__img-wrap reveal">
+        <div class="about__frame" aria-hidden="true"></div>
+        <img src="assets/img/about.jpg" alt="Noemí Castaño, especialista en bienestar capilar en Gijón" class="about__img">
+        <div class="about__badge" aria-label="Más de 20 años de trayectoria">
+          <span class="about__badge-num">+20</span>
+          <span class="about__badge-label">años de trayectoria</span>
+        </div>
+      </div>
+
+      <div class="about__content">
+        <p class="eyebrow reveal">Sobre mí</p>
+        <h2 class="section-title reveal reveal--d1">
+          Peluquera<br><em>desde el primer día.</em>
+        </h2>
+
+        <p class="about__body reveal reveal--d2">
+          <strong>Soy Noemí Castaño</strong>, propietaria del Salón Aqua en Gijón.
+          Desde 2001 he dedicado mi vida al cuidado capilar, y en 2020 comencé a
+          compartir ese conocimiento formando a nuevas profesionales del sector.
+        </p>
+
+        <blockquote class="about__quote reveal reveal--d2">
+          "Cada cabello tiene una historia. Mi trabajo empieza por escucharla antes de tocarlo."
+        </blockquote>
+
+        <p class="about__body reveal reveal--d3">
+          Mi filosofía es simple: <strong>ningún trabajo sin diagnóstico previo</strong>.
+          Porque el cabello de cada persona es único, y merece un enfoque igual de
+          personalizado. Aquí no hay protocolos genéricos, hay decisiones fundamentadas
+          en tu cabello real.
+        </p>
+
+        <div class="about__pills reveal reveal--d4">
+          <span class="pill">Bienestar capilar</span>
+          <span class="pill">Diagnóstico especializado</span>
+          <span class="pill">Coloración técnica</span>
+          <span class="pill">Formadora certificada</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     SERVICES
+============================== -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="services__header">
+      <p class="eyebrow eyebrow--center reveal">Especialidades</p>
+      <h2 class="section-title reveal reveal--d1">Lo que hacemos<br><em>mejor que nadie.</em></h2>
+      <p class="section-sub reveal reveal--d2">
+        Cada servicio parte del mismo principio: un diagnóstico honesto que determina
+        el tratamiento ideal para tu tipo de cabello.
+      </p>
+    </div>
+
+    <div class="services__grid">
+
+      <!-- 01 — Diagnóstico (featured, span 2) -->
+      <article class="svc svc--featured reveal">
+        <div class="svc__img-wrap">
+          <img src="assets/img/service1.jpg" alt="Diagnóstico capilar personalizado" class="svc__img">
+        </div>
+        <div class="svc__body">
+          <span class="svc__num">01 · Servicio principal</span>
+          <h3 class="svc__title">Diagnóstico capilar personalizado</h3>
+          <p class="svc__desc">
+            El punto de partida de cada visita. Analizamos el estado real de tu cabello —fibra,
+            cuero cabelludo, porosidad— antes de decidir cualquier tratamiento. Sin atajos.
+          </p>
+          <a href="https://salonaqua.setmore.com" class="svc__link" target="_blank" rel="noopener">
+            Reservar diagnóstico
+            <svg class="arrow-icon" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12M8 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 02 — Tratamientos -->
+      <article class="svc reveal reveal--d1">
+        <div class="svc__img-wrap">
+          <img src="assets/img/service2.jpg" alt="Tratamientos de recuperación capilar" class="svc__img">
+        </div>
+        <div class="svc__body">
+          <span class="svc__num">02</span>
+          <h3 class="svc__title">Tratamientos de recuperación</h3>
+          <p class="svc__desc">
+            Restauramos la salud del cabello con protocolos específicos para cada daño:
+            decoloración, sequedad, rotura. Siempre adaptados a tu fibra.
+          </p>
+          <a href="https://salonaqua.setmore.com" class="svc__link" target="_blank" rel="noopener">
+            Pedir cita
+            <svg class="arrow-icon" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12M8 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 03 — Coloración -->
+      <article class="svc reveal reveal--d1">
+        <div class="svc__img-wrap">
+          <img src="assets/img/service3.jpg" alt="Coloración técnica avanzada" class="svc__img">
+        </div>
+        <div class="svc__body">
+          <span class="svc__num">03</span>
+          <h3 class="svc__title">Coloración</h3>
+          <p class="svc__desc">
+            Color preciso y técnica experta. Mechas, balayage, tintes de cobertura.
+            Siempre con diagnóstico previo de la fibra para protegerla.
+          </p>
+          <a href="https://salonaqua.setmore.com" class="svc__link" target="_blank" rel="noopener">
+            Pedir cita
+            <svg class="arrow-icon" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12M8 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 04 — Caballero & Estética -->
+      <article class="svc svc--dark reveal reveal--d2">
+        <div class="svc__body">
+          <span class="svc__num">04</span>
+          <span class="svc__icon" aria-hidden="true">✂</span>
+          <h3 class="svc__title">Caballero & Estética</h3>
+          <p class="svc__desc">
+            Atención especializada para el cuidado masculino y estética. Cortes,
+            arreglos y tratamientos con el mismo rigor diagnóstico de siempre.
+          </p>
+          <a href="https://salonaqua.setmore.com" class="svc__link" target="_blank" rel="noopener">
+            Reservar
+            <svg class="arrow-icon" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12M8 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 05 — Formaciones -->
+      <article class="svc svc--dark reveal reveal--d3" id="formaciones">
+        <div class="svc__body">
+          <span class="svc__num">05 · Para profesionales</span>
+          <span class="svc__icon" aria-hidden="true">◈</span>
+          <h3 class="svc__title">Formaciones profesionales</h3>
+          <p class="svc__desc">
+            Noemí comparte su método desde 2020. Formaciones específicas para peluqueras
+            que quieren elevar su técnica y su criterio diagnóstico.
+          </p>
+          <a href="https://www.instagram.com/noemimirian" class="svc__link" target="_blank" rel="noopener">
+            Ver en Instagram
+            <svg class="arrow-icon" width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12M8 1l5 4-5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     WHY
+============================== -->
+<section class="why" id="por-que">
+  <div class="container">
+    <div class="why__grid">
+
+      <div class="why__left">
+        <p class="eyebrow reveal">Por qué elegirnos</p>
+        <h2 class="section-title reveal reveal--d1">Tres razones<br>que <em>marcan la diferencia.</em></h2>
+        <p class="section-sub reveal reveal--d2">
+          En Salón Aqua no trabajamos por volumen. Trabajamos con tiempo, atención
+          y un método depurado durante más de dos décadas.
+        </p>
+        <a href="https://salonaqua.setmore.com" class="btn btn--gold reveal reveal--d3" target="_blank" rel="noopener" style="margin-top:8px;">
+          Reservar ahora
+        </a>
+      </div>
+
+      <div class="why__pillars">
+        <div class="pillar reveal">
+          <span class="pillar__num" aria-hidden="true">01</span>
+          <div>
+            <h3 class="pillar__title">Diagnóstico previo. Siempre.</h3>
+            <p class="pillar__desc">
+              Sin excepción. Antes de aplicar cualquier producto o técnica, evaluamos el
+              estado real de tu cabello. No hay atajos en nuestro método.
+            </p>
+          </div>
+        </div>
+        <div class="pillar reveal reveal--d1">
+          <span class="pillar__num" aria-hidden="true">02</span>
+          <div>
+            <h3 class="pillar__title">Más de 20 años de experiencia</h3>
+            <p class="pillar__desc">
+              Desde 2001, Noemí ha trabajado con cientos de cabellos diferentes.
+              Esa trayectoria se traduce en criterio, seguridad y resultados reales.
+            </p>
+          </div>
+        </div>
+        <div class="pillar reveal reveal--d2">
+          <span class="pillar__num" aria-hidden="true">03</span>
+          <div>
+            <h3 class="pillar__title">Formadora del sector</h3>
+            <p class="pillar__desc">
+              Desde 2020, Noemí forma a profesionales de la peluquería. Su método
+              ha llegado a otros salones. Tu cabello está en las mejores manos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     TESTIMONIALS
+============================== -->
+<section class="testimonials" id="testimonios">
+  <div class="container">
+    <div class="testimonials__header">
+      <p class="eyebrow eyebrow--center reveal">Testimonios</p>
+      <h2 class="section-title reveal reveal--d1">Lo que dicen<br><em>nuestras clientas.</em></h2>
+    </div>
+    <div class="testi__grid">
+
+      <div class="testi reveal">
+        <span class="testi__stars" aria-label="5 estrellas">★★★★★</span>
+        <span class="testi__mark" aria-hidden="true">"</span>
+        <p class="testi__text">
+          "Llevaba años yendo a distintas peluquerías sin que nadie me mirara realmente
+          el cabello. Noemí me hizo el diagnóstico y entendió enseguida por qué se me
+          rompía. En tres meses lo tengo completamente diferente."
+        </p>
+        <div class="testi__author">
+          <div class="testi__avatar" aria-hidden="true">L</div>
+          <div><span class="testi__name">Laura M.</span><span class="testi__svc">Tratamiento de recuperación</span></div>
+        </div>
+      </div>
+
+      <div class="testi reveal reveal--d1">
+        <span class="testi__stars" aria-label="5 estrellas">★★★★★</span>
+        <span class="testi__mark" aria-hidden="true">"</span>
+        <p class="testi__text">
+          "Quería cambiar de color pero tenía miedo de dañarme el pelo. Noemí me explicó
+          todo antes de empezar, me propuso algo adaptado a mi estado capilar y el resultado
+          fue exactamente lo que esperaba. Una profesional de verdad."
+        </p>
+        <div class="testi__author">
+          <div class="testi__avatar" aria-hidden="true">S</div>
+          <div><span class="testi__name">Sara T.</span><span class="testi__svc">Coloración · Balayage</span></div>
+        </div>
+      </div>
+
+      <div class="testi reveal reveal--d2">
+        <span class="testi__stars" aria-label="5 estrellas">★★★★★</span>
+        <span class="testi__mark" aria-hidden="true">"</span>
+        <p class="testi__text">
+          "Vine para un diagnóstico capilar y me quedé con el salón para siempre.
+          La atención es completamente personalizada. Noemí sabe lo que hace
+          y lo transmite con una seguridad que da mucha confianza."
+        </p>
+        <div class="testi__author">
+          <div class="testi__avatar" aria-hidden="true">C</div>
+          <div><span class="testi__name">Cristina P.</span><span class="testi__svc">Diagnóstico capilar</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     CONTACT
+============================== -->
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="contact__grid">
+
+      <div class="contact__left">
+        <p class="eyebrow reveal">Contacto</p>
+        <h2 class="section-title reveal reveal--d1">Estamos en<br><em>Gijón, Asturias.</em></h2>
+        <p class="section-sub reveal reveal--d2">Reserva tu cita online o escríbenos por Instagram. Nos adaptamos a tu horario.</p>
+
+        <div class="contact__items reveal reveal--d3">
+          <a href="https://www.instagram.com/noemimirian" class="citem" target="_blank" rel="noopener">
+            <div class="citem__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div><span class="citem__title">Instagram</span><span class="citem__sub">@noemimirian</span></div>
+          </a>
+          <a href="https://salonaqua.setmore.com" class="citem" target="_blank" rel="noopener">
+            <div class="citem__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div><span class="citem__title">Reservas online</span><span class="citem__sub">salonaqua.setmore.com</span></div>
+          </a>
+          <div class="citem">
+            <div class="citem__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <div><span class="citem__title">Ubicación</span><span class="citem__sub">Gijón, Asturias</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-box reveal reveal--d2">
+        <p class="eyebrow eyebrow--center" style="margin-bottom:18px;">Primera visita</p>
+        <h3 class="cta-box__title">Tu diagnóstico<br><em>empieza aquí.</em></h3>
+        <p class="cta-box__sub">
+          Reserva tu primera cita y descubre lo que tu cabello realmente necesita.
+          Sin compromiso, con toda la atención.
+        </p>
+        <a href="https://salonaqua.setmore.com" class="btn btn--gold btn--lg" target="_blank" rel="noopener">
+          Reservar mi cita
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     FOOTER
+============================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">Noemí Castaño · Salón Aqua</p>
+        <p class="footer__tag">
+          Especialista en bienestar capilar en Gijón, Asturias.
+          Diagnóstico personalizado, técnica avanzada, trato cercano.
+        </p>
+        <a href="https://www.instagram.com/noemimirian" class="footer__ig" target="_blank" rel="noopener">@noemimirian</a>
+      </div>
+      <div>
+        <p class="footer__col-h">Servicios</p>
+        <ul class="footer__links">
+          <li><a href="#servicios">Diagnóstico capilar</a></li>
+          <li><a href="#servicios">Tratamientos</a></li>
+          <li><a href="#servicios">Coloración</a></li>
+          <li><a href="#servicios">Caballero & Estética</a></li>
+          <li><a href="#formaciones">Formaciones</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-h">Contacto</p>
+        <ul class="footer__links">
+          <li><a href="https://salonaqua.setmore.com" target="_blank" rel="noopener">Reservas online</a></li>
+          <li><a href="https://www.instagram.com/noemimirian" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#sobre-mi">Sobre Noemí</a></li>
+          <li><a href="#contacto">Cómo llegar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 Noemí Castaño · Salón Aqua · Gijón, Asturias</p>
+      <p class="footer__cred">Web demo · Imágenes: <a href="https://openverse.org" target="_blank" rel="noopener">Openverse CC</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==============================
+     WHATSAPP — cambia el número
+============================== -->
+<a class="wa"
+   href="https://wa.me/34600000000?text=Hola%20Noemí%2C%20me%20gustaría%20reservar%20una%20cita%20en%20Salón%20Aqua"
+   target="_blank" rel="noopener"
+   aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.09.536 4.05 1.476 5.755L0 24l6.435-1.44A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.7-.49-5.27-1.37l-.38-.22-3.82.85.85-3.73-.25-.4A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+</a>
+
+<!-- ==============================
+     SCRIPTS
+============================== -->
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function safe(fn, name) {
+    try { fn(); } catch (e) { console.warn("[" + name + "]", e); }
+  }
+
+  /* --- Nav scroll --- */
+  function initNav() {
+    var nav = document.getElementById("nav");
+    if (!nav) return;
+    function upd() { nav.classList.toggle("is-scrolled", window.scrollY > 60); }
+    upd();
+    window.addEventListener("scroll", upd, { passive: true });
+  }
+
+  /* --- Mobile menu --- */
+  function initMobile() {
+    var burger = document.getElementById("burger");
+    var menu   = document.getElementById("mobileMenu");
+    if (!burger || !menu) return;
+
+    function toggle(open) {
+      burger.classList.toggle("open", open);
+      menu.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    burger.addEventListener("click", function () {
+      toggle(!burger.classList.contains("open"));
+    });
+
+    menu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { toggle(false); });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") toggle(false);
+    });
+  }
+
+  /* --- Smooth anchor scroll --- */
+  function initScroll() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href");
+      if (!id || id === "#") return;
+      var el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY - 88,
+        behavior: "smooth"
+      });
+    });
+  }
+
+  /* --- Reveal on scroll (IntersectionObserver) --- */
+  function initReveals() {
+    var els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -3% 0px" });
+
+    els.forEach(function (el) { io.observe(el); });
+
+    /* Safety: force-reveal anything still hidden at 6s */
+    setTimeout(function () {
+      document.querySelectorAll(".reveal:not(.is-revealed)").forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.1) {
+          el.classList.add("is-revealed");
+        }
+      });
+    }, 6000);
+  }
+
+  /* --- Hero parallax (desktop only) --- */
+  function initParallax() {
+    var img = document.getElementById("heroImg");
+    if (!img) return;
+    if (window.matchMedia("(hover: none)").matches) return;
+    var heroH = img.closest(".hero").offsetHeight || window.innerHeight;
+    window.addEventListener("scroll", function () {
+      if (window.scrollY < heroH) {
+        img.style.transform = "translateY(" + (window.scrollY * 0.22) + "px)";
+      }
+    }, { passive: true });
+  }
+
+  /* --- GSAP subtle enhancements --- */
+  function initGSAP() {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Stat numbers: scale in from below */
+    gsap.fromTo(".stat__num",
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1, y: 0,
+        duration: .9,
+        ease: "power2.out",
+        stagger: .12,
+        scrollTrigger: { trigger: ".stats", start: "top 85%", once: true }
+      }
+    );
+
+    /* Service cards subtle stagger */
+    gsap.fromTo(".svc",
+      { opacity: 0, y: 32 },
+      {
+        opacity: 1, y: 0,
+        duration: .8,
+        ease: "power2.out",
+        stagger: .1,
+        scrollTrigger: { trigger: ".services__grid", start: "top 80%", once: true }
+      }
+    );
+  }
+
+  /* --- Boot --- */
+  function boot() {
+    safe(initNav,      "initNav");
+    safe(initMobile,   "initMobile");
+    safe(initScroll,   "initScroll");
+    safe(initReveals,  "initReveals");
+    safe(initParallax, "initParallax");
+    safe(initGSAP,     "initGSAP");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+})();
+</script>
+
+</body>
+</html>
